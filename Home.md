@@ -7,3 +7,4 @@ Welcome to the RawCMS wiki!
 ### User
 
 * [CRUD service](Dynamic-Crud-Controller)
+* [Lambdas](Dynamic-Lambda-Controller)
