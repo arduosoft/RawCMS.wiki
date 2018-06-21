@@ -1,4 +1,4 @@
 Welcome to the RawCMS wiki!
 
 
-* [DataSchema](DataSchema)
+* [Define Schema for collection](DataSchema)
