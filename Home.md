@@ -1,6 +1,6 @@
 Welcome to the RawCMS wiki!
 
-### Configuration
+### Customize
 
 * [Define Schema for collection](Data-Schema)
 * [Create a Lambda](Define-net-lambda)
