@@ -1,3 +1,4 @@
+Lambda controller expose HttpLambda or RestLambda to callers.
 
 ### How to invoke lambda
 
@@ -5,8 +6,8 @@ api/lambda/**lambdaname**
 
 Lambda must be invoked in POST.
 
-`json
+```json
 {
    ** your custom json, everything can be intepreted by your lambda **
 }
-`
+```
