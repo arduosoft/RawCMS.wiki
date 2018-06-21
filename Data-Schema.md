@@ -2,13 +2,13 @@
 
 Trough system tables you can set schema definition for collection. 
 
-In this examples Items collection is described by schema definition.
+In this examples Items collection is described by schema definition. As for all entities, POST, PUT, PATCH are supported.
 
 
 ### List all schemas (POST)
 Request
 ```json
-http://localhost:50093/system/admin/_prova
+http://localhost:50093/system/admin/_schema
 
 BODY
 {
@@ -58,7 +58,7 @@ Response
 #### List all schemas (GET)
 REQUEST 
 ```json
-http://localhost:50093/system/admin/_prova
+http://localhost:50093/system/admin/_schema
 ```
 
 RESPONSE
