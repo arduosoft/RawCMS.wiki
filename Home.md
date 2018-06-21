@@ -8,7 +8,7 @@ Welcome to the RawCMS wiki!
 * [Validation](Custom-Validation)
 * [Create Custom Field Validator](Custom-Field-Validation)
 
-### User
+### Frontend User
 
 * [CRUD service](Dynamic-Crud-Controller)
 * [Lambdas](Dynamic-Lambda-Controller)
