@@ -6,4 +6,4 @@ Welcome to the RawCMS wiki!
 
 ### User
 
-* [CRUD service](CrudService)
+* [CRUD service](Dynamic-Crud-Controller)
