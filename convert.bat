@@ -1,0 +1,1 @@
+FOR /r "." %%i IN (*.rst) DO pandoc -f rst -t dokuwiki "%%~fi" -o "%%~dpni.rst"
