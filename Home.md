@@ -1,1 +1,1 @@
-d
+[go to wiki!](https://github.com/arduosoft/RawCMS/wiki/index)
