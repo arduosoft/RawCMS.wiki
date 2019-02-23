@@ -8,7 +8,11 @@ Apikey Admin login  | adding an apykey admin on auth config, you will be identif
 Oauth login  | enabling oauth configuration, user is able to be authenticate using password flow <br />- add user to _user collections (initial user can be used as template) - call userinfo | user will be authenticated. All user field will be available as user claims | TODO 
 External  login  | setup a identity server, create user on it, get the token, then authenticate on rawcms | user will be authenticated. All user field exposed by userinfo of external service will be available as user claims | TODO 
 
+## SchemaTest
 
+Feature  | Description  | Expected Result |  Passed
+------------- | ------------- | -------------  | -------------
+CRUD  | Test insert, update, delete on schema, using API | data will be saved | YES
 
 ## CRUD Test
 
