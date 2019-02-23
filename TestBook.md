@@ -31,7 +31,7 @@ Authorization  | test separation of public and admin CRUD. Test token usage | ad
 
 
 
-## CRUD Test
+## GraphQL Test
 
 Feature  | Description  | Expected Result |  Passed
 ------------- | ------------- | -------------  | -------------
