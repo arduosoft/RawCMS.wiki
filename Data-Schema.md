@@ -20,6 +20,7 @@ BODY
 			"Name" :"MyField",
 	        "Required": true,
 	        "Type": "text",
+                "BaseType": "String",
 	         "Options":
 	         {
 	         	"maxlength":200,
@@ -30,6 +31,7 @@ BODY
 			"Name" :"MyNumberField",
 	        "Required": false,
 	        "Type": "number",
+                 "BaseType": "Int",
 	         "Options":
 	         {
 	         	"max":200,
@@ -79,6 +81,7 @@ RESPONSE
                         "Name": "MyField",
                         "Required": true,
                         "Type": "text",
+                        "BaseType": "String",
                         "Options": {
                             "maxlength": 200,
                             "regexp": "allowed(.*)"
@@ -88,6 +91,7 @@ RESPONSE
                         "Name": "MyNumberField",
                         "Required": false,
                         "Type": "number",
+                         "BaseType": "Int",
                         "Options": {
                             "max": 200,
                             "min": "allowed(.*)"
