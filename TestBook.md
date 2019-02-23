@@ -29,6 +29,16 @@ Feature  | Description  | Expected Result |  Passed
 CRUD  | save data on _ tables, | Same of public CRUD api | TODO 
 Authorization  | test separation of public and admin CRUD. Test token usage | admin service are protected and cannot be called without apikey (if provided). public api cannot write into collection with _ prefix. admin api cannot write on public collections | TODO 
 
+
+
+## CRUD Test
+
+Feature  | Description  | Expected Result |  Passed
+------------- | ------------- | -------------  | -------------
+Query | read data if mapped in schema | data will be diplayed| TODO 
+Query filter | Search on entity | all fields are searchbele | TODO 
+Query paging| make paged qury | return the subset of data | TODO 
+
 ## Lambda
 
 Feature  | Description  | Expected Result |  Passed
