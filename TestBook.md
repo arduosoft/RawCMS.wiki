@@ -40,8 +40,8 @@ Authorization  | test separation of public and admin CRUD. Test token usage | ad
 Feature  | Description  | Expected Result |  Passed
 ------------- | ------------- | -------------  | -------------
 Query | read data if mapped in schema | data will be diplayed| YES
-Query filter | Search on entity | all fields are searchbele | TODO 
-Query paging| make paged qury | return the subset of data | TODO 
+Query filter | Search on entity | all fields are searchbele | YES
+Query paging| make paged qury | return the subset of data | YES
 
 ## Lambda
 
