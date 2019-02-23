@@ -24,4 +24,4 @@ There isn't any nuget package atm or relases. Just clone code on your local, com
 
 ### Developer
 * [Test Book](TestBook)
-* [RawCMS.postman_collection.json](Postman Tests)
+* [Postman Tests](RawCMS.postman_collection.json)
