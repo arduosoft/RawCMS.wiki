@@ -3,9 +3,9 @@ This is the test book.
 ## Authentications tests
 Feature  | Description  | Expected Result |  Passed
 ------------- | ------------- | -------------  | -------------
-Apikey login  | adding an apykey on auth config, you will be identified as ApiKey user (calling UserInfo lambda) | if key is empty, user wont be authenticated. If key is provided and matches authorize header, user is authenticated. | TODO 
-Apikey Admin login  | adding an apykey admin on auth config, you will be identified as ApiKey user (calling UserInfo lambda) | if key is empty, user wont be authenticated. If key is provided and matches authorize header, user is authenticated. | TODO 
-Oauth login  | enabling oauth configuration, user is able to be authenticate using password flow <br />- add user to _user collections (initial user can be used as template) - call userinfo | user will be authenticated. All user field will be available as user claims | TODO 
+Apikey login  | adding an apykey on auth config, you will be identified as ApiKey user (calling UserInfo lambda) | if key is empty, user wont be authenticated. If key is provided and matches authorize header, user is authenticated. | YES
+Apikey Admin login  | adding an apykey admin on auth config, you will be identified as ApiKey user (calling UserInfo lambda) | if key is empty, user wont be authenticated. If key is provided and matches authorize header, user is authenticated. | YES
+Oauth login  | enabling oauth configuration, user is able to be authenticate using password flow <br />- add user to _user collections (initial user can be used as template) - call userinfo | user will be authenticated. All user field will be available as user claims | YES
 External  login  | setup a identity server, create user on it, get the token, then authenticate on rawcms | user will be authenticated. All user field exposed by userinfo of external service will be available as user claims | TODO 
 
 ## SchemaTest
