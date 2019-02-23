@@ -20,10 +20,10 @@ Feature  | Description  | Expected Result |  Passed
 ------------- | ------------- | -------------  | -------------
 CRUD  | Test insert, update, delete on collection, using API | data will be saved | TODO 
 Automatic collection creation  | inserting a item on a collection, if collection doesn't exist, it is created | collection will be created | TODO 
-Schema  | Adding a row on _schemas table, schema will be used to validate data | it is not possible inserd unvalid data. it will be possible add valid data | TODO 
+Schema  | Adding a row on _schemas table, schema will be used to validate data | it is not possible inserd unvalid data. it will be possible add valid data | YES
 Alter query lambda  | Creating a class that implements Alter query allow user to perfom data filtering | query returns expected data. lambda works only in collection that meets lambda configuration | TODO 
-Presave Lambda  | adding a presave lambda, this lambda is called before saving data | it is possible to alter data ** before save ** | TODO 
-Postsave  Lambda  | adding a postsave lambda, this lambda is called before saving data | it is possible to be notified after data is saved | TODO 
+Presave Lambda  | adding a presave lambda, this lambda is called before saving data | it is possible to alter data ** before save ** | YES
+Postsave  Lambda  | adding a postsave lambda, this lambda is called before saving data | it is possible to be notified after data is saved | YES
 
 
 ## Admin Test
@@ -39,7 +39,7 @@ Authorization  | test separation of public and admin CRUD. Test token usage | ad
 
 Feature  | Description  | Expected Result |  Passed
 ------------- | ------------- | -------------  | -------------
-Query | read data if mapped in schema | data will be diplayed| TODO 
+Query | read data if mapped in schema | data will be diplayed| YES
 Query filter | Search on entity | all fields are searchbele | TODO 
 Query paging| make paged qury | return the subset of data | TODO 
 
