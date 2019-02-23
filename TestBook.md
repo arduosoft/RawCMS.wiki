@@ -18,8 +18,8 @@ CRUD  | Test insert, update, delete on schema, using API | data will be saved | 
 
 Feature  | Description  | Expected Result |  Passed
 ------------- | ------------- | -------------  | -------------
-CRUD  | Test insert, update, delete on collection, using API | data will be saved | TODO 
-Automatic collection creation  | inserting a item on a collection, if collection doesn't exist, it is created | collection will be created | TODO 
+CRUD  | Test insert, update, delete on collection, using API | data will be saved | YES
+Automatic collection creation  | inserting a item on a collection, if collection doesn't exist, it is created | collection will be created | YES
 Schema  | Adding a row on _schemas table, schema will be used to validate data | it is not possible inserd unvalid data. it will be possible add valid data | YES
 Alter query lambda  | Creating a class that implements Alter query allow user to perfom data filtering | query returns expected data. lambda works only in collection that meets lambda configuration | TODO 
 Presave Lambda  | adding a presave lambda, this lambda is called before saving data | it is possible to alter data ** before save ** | YES
