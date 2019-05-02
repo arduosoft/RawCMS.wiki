@@ -49,3 +49,11 @@ This is an example of base plugin
 - Reference you plugin class on Startup class of RawCMS project (Only for now)
 - Implement ConfigureService method on plugin for DI
 - Implement Configure method on plugin
+
+
+# working with main bundle
+Plugin compiles and produce dll into /plugin folder into RawCMS folder. This folder is scan by default at startup taking from `"PluginPath": "../../../Plugins",`
+
+Path can be relative to the app path or absolute.
+
+During release on  public dockerhub appsettings.json is replaced with appsettings.Docker.json, this to remove the constraint of running docker image with flag `ASPNETCORE_ENVIRONMENT=Docker`
