@@ -2,7 +2,7 @@
 
 For build you own plugin follwn next steps:
 
-- Create you project named RawCMS.Plugins.\{plugin name}
+- Create you project named RawCMS.Plugins.\{plugin name} inside Plugins folder
 - Add references to RawCMS.Library and RawCMS.Plugins.Core
 - Add nuget reference Microsoft.Extensions.Logging.Abstractions
 - Create plugin class that inerith from RawCMS.Library.Core.Extension.Plugin
@@ -52,7 +52,7 @@ This is an example of base plugin
 
 
 # working with main bundle
-Plugin compiles and produce dll into /plugin folder into RawCMS folder. This folder is scan by default at startup taking from `"PluginPath": "../../../Plugins",`
+Plugin compiles and produce dll into /plugin folder into RawCMS folder (view on prebuild event for RawCMS project). This folder is scan by default at startup taking from `"PluginPath": "../../../Plugins",`
 
 Path can be relative to the app path or absolute.
 
