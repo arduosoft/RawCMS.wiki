@@ -4,51 +4,62 @@ For build you own plugin follwn next steps:
 
 - Create you project named RawCMS.Plugins.\{plugin name} inside Plugins folder
 - Add references to RawCMS.Library and RawCMS.Plugins.Core
-- Add nuget reference Microsoft.Extensions.Logging.Abstractions
+- Add all library reference of the core plugin. ** this is mandatory **
 - Create plugin class that inerith from RawCMS.Library.Core.Extension.Plugin
 
 ```json
-    public class GraphQLPlugin : RawCMS.Library.Core.Extension.Plugin
+   
+    public class KeyStorePlugin : RawCMS.Library.Core.Extension.Plugin, IConfigurablePlugin<KeyStoreSettings>
     {
-        public override string Name => "GraphQL";
+        public override string Name => "KeyStore";
 
-        public override string Description => "Add GraphQL CMS capabilities";
+        public override string Description => "Add KeyStore capabilities";
 
+        private readonly KeyStoreSettings config;
+		private readonly AppEngine appEngine;
+
+        public KeyStorePlugin(AppEngine appEngine, KeyStoreSettings config, ILogger logger) : base(appEngine, logger)
+        {
+            this.config = config;			
+        }
         public override void Init()
         {
-            Logger.LogInformation("GraphQL plugin loaded");
+            Logger.LogInformation("KeyStore plugin loaded");
         }
+
+        private KeyStoreService keyStoreService = new KeyStoreService();
 
         public override void ConfigureServices(IServiceCollection services)
         {
-            base.ConfigureServices(services);
-            
-        }
+            services.AddSingleton<KeyStoreService, KeyStoreService>();
+        }        
 
-        private void SetConfiguration(Plugin plugin, CRUDService crudService)
+        public override void Configure(IApplicationBuilder app)
         {
         }
 
-        public override void Configure(IApplicationBuilder app, AppEngine appEngine)
+        public override void ConfigureMvc(IMvcBuilder builder)
         {
-            base.Configure(app, appEngine);
         }
-
-      
-        private IConfigurationRoot configuration;
 
         public override void Setup(IConfigurationRoot configuration)
         {
-            this.configuration = configuration;
         }
     }
-}
 ```
 This is an example of base plugin
 
 - Reference you plugin class on Startup class of RawCMS project (Only for now)
 - Implement ConfigureService method on plugin for DI
 - Implement Configure method on plugin
+
+# get configuration
+Follow the example where we want an instance of KeyStoreSettings class from config.
+
+
+1. add `IConfigurablePlugin<KeyStoreSettings>` inetithance. This tell you will need this and you depency will be loaded.
+2. ask for an instance adding  KeyStoreSettings into the constructor parameter
+
 
 
 # working with main bundle
