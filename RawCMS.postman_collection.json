@@ -6,128 +6,7 @@
 	},
 	"item": [
 		{
-			"name": "Get list",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": ""
-				},
-				"url": {
-					"raw": "http://localhost:28436/api/CRUD/_schema/",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "28436",
-					"path": [
-						"api",
-						"CRUD",
-						"_schema",
-						""
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "POST",
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\n\t\"b\":\"value\"\n}"
-				},
-				"url": {
-					"raw": "http://localhost:28436/api/CRUD/entity/",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "28436",
-					"path": [
-						"api",
-						"CRUD",
-						"entity",
-						""
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "UPDATE",
-			"request": {
-				"method": "PUT",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\n\t\n\t\"prova\":\"Porva13\"\n}"
-				},
-				"url": {
-					"raw": "http://localhost:28436/api/CRUD/prova/5af6d7d914ac3c4ba40e7581/",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "28436",
-					"path": [
-						"api",
-						"CRUD",
-						"prova",
-						"5af6d7d914ac3c4ba40e7581",
-						""
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "GET",
-			"request": {
-				"method": "GET",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": ""
-				},
-				"url": {
-					"raw": "http://localhost:28436/api/CRUD/prova/5af155be8bed7776647e1e92/",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "28436",
-					"path": [
-						"api",
-						"CRUD",
-						"prova",
-						"5af155be8bed7776647e1e92",
-						""
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Get Token",
+			"name": "Auth - Get Token",
 			"request": {
 				"method": "POST",
 				"header": [
@@ -161,12 +40,12 @@
 						},
 						{
 							"key": "password",
-							"value": "XYZ",
+							"value": "prova",
 							"type": "text"
 						},
 						{
 							"key": "username",
-							"value": "bob",
+							"value": "bobby",
 							"type": "text"
 						}
 					]
@@ -187,30 +66,7 @@
 			"response": []
 		},
 		{
-			"name": "Lambda",
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {},
-				"url": {
-					"raw": "http://localhost:28436/api/Lambda/DummyRest/",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "28436",
-					"path": [
-						"api",
-						"Lambda",
-						"DummyRest",
-						""
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "introspect",
+			"name": "Auth - introspect",
 			"request": {
 				"method": "POST",
 				"header": [
@@ -254,7 +110,63 @@
 			"response": []
 		},
 		{
-			"name": "openid-configuration",
+			"name": "Auth - UserList",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "http://localhost:28436/system/Admin/_users",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "28436",
+					"path": [
+						"system",
+						"Admin",
+						"_users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Auth - update user",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "http://localhost:28436/system/Admin/_users",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "28436",
+					"path": [
+						"system",
+						"Admin",
+						"_users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Auth - openid-configuration",
 			"request": {
 				"method": "GET",
 				"header": [],
@@ -278,17 +190,335 @@
 			"response": []
 		},
 		{
-			"name": "userinfo",
+			"name": "Schema  - list",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "http://localhost:28436/system/admin/_schema",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "28436",
+					"path": [
+						"system",
+						"admin",
+						"_schema"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Schema - DELETE",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "http://localhost:28436/system/admin/_schema/5c716d426cfcfa66d4da065f",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "28436",
+					"path": [
+						"system",
+						"admin",
+						"_schema",
+						"5c716d426cfcfa66d4da065f"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Schema - Schema upsert",
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "{{token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n                \"_id\": \"5d4d768e7dde63419c9892ac\",\n                \"CollectionName\": \"Items\",\n                \"AllowNonMappedFields\": false,\n                \"FieldSettings\": [\n                    {\n                        \"Name\": \"MyField\",\n                        \"Required\": true,\n                        \"Type\": \"String\",\n                        \"BaseType\": \"String\",\n                        \"Options\": {\n                            \"maxlength\": 200,\n                            \"regexp\": \"allowed(.*)\"\n                        }\n                    },\n                    {\n                        \"name\": \"_id\",\n                        \"Type\": \"String\",\n                        \"BaseType\": \"ObjectId\"\n                    },\n                    {\n                        \"Name\": \"MyNumberField\",\n                        \"Required\": false,\n                        \"Type\": \"number\",\n                        \"BaseType\": \"Int\",\n                        \"Options\": {\n                            \"max\": 200,\n                            \"min\": \"allowed(.*)\"\n                        }\n                    }\n                ],\n                \"PresaveScript\": \"item.Prova=23; item.MyNumberField=item.MyNumberField+10;\",\n            }"
+				},
+				"url": {
+					"raw": "http://localhost:28436/system/admin/_schema/5d4d768e7dde63419c9892ac",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "28436",
+					"path": [
+						"system",
+						"admin",
+						"_schema",
+						"5d4d768e7dde63419c9892ac"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Schema - Schema ADD",
 			"request": {
 				"method": "POST",
 				"header": [
 					{
 						"key": "Content-Type",
-						"value": "application/x-www-form-urlencoded"
+						"name": "Content-Type",
+						"type": "text",
+						"value": "application/json"
 					},
 					{
 						"key": "Authorization",
-						"value": "Basic YXBpMTpzZWNyZXQ="
+						"type": "text",
+						"value": "{{token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n               \n                \"CollectionName\": \"Items\",\n                \"AllowNonMappedFields\": false,\n                \"FieldSettings\": [\n                    {\n                        \"Name\": \"MyField\",\n                        \"Required\": true,\n                        \"Type\": \"String\",\n                        \"BaseType\": \"ObjectId\",\n                        \"Options\": {\n                            \"maxlength\": 200,\n                            \"regexp\": \"allowed(.*)\"\n                        }\n                    },\n                    {\n                        \"name\": \"_id\",\n                        \"Type\": \"String\",\n                        \"BaseTyp\": \"String\"\n                    },\n                    {\n                        \"Name\": \"MyNumberField\",\n                        \"Required\": false,\n                        \"Type\": \"number\",\n                        \"BaseType\": \"Int\",\n                        \"Options\": {\n                            \"max\": 200,\n                            \"min\": \"allowed(.*)\"\n                        }\n                    }\n                ],\n             \n                \"PresaveScript\": \"item.Prova=23; item.MyNumberField=item.MyNumberField+10;\",\n            }"
+				},
+				"url": {
+					"raw": "http://localhost:28436/system/admin/_schema/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "28436",
+					"path": [
+						"system",
+						"admin",
+						"_schema",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CRUD - LIST",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "{{token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "http://localhost:28436/api/CRUD/Items/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "28436",
+					"path": [
+						"api",
+						"CRUD",
+						"Items",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CRUD - POST",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "{{token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"MyField\":\"value\",\n\t\"MyNumberField\":10\n}"
+				},
+				"url": {
+					"raw": "http://localhost:28436/api/CRUD/Items/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "28436",
+					"path": [
+						"api",
+						"CRUD",
+						"Items",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CRUD - UPDATE",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "{{token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t \"MyField\": \"Prova1\",\n}"
+				},
+				"url": {
+					"raw": "http://localhost:28436/api/CRUD/Items/5c7173ff4090c4599c0205f9/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "28436",
+					"path": [
+						"api",
+						"CRUD",
+						"Items",
+						"5c7173ff4090c4599c0205f9",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CRUD - GET",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "{{token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "http://localhost:28436/api/CRUD/Items/5c7173ff4090c4599c0205f9/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "28436",
+					"path": [
+						"api",
+						"CRUD",
+						"Items",
+						"5c7173ff4090c4599c0205f9",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Lambda - Dummy",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{token}}",
+						"type": "text"
+					}
+				],
+				"body": {},
+				"url": {
+					"raw": "http://localhost:28436/api/Lambda/DummyRest/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "28436",
+					"path": [
+						"api",
+						"Lambda",
+						"DummyRest",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Lambda - userinfo",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded",
+						"disabled": true
+					},
+					{
+						"key": "Authorization",
+						"value": "{{token}}"
 					}
 				],
 				"body": {
@@ -307,35 +537,6 @@
 					]
 				},
 				"url": {
-					"raw": "http://localhost:28436/connect/introspect",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "28436",
-					"path": [
-						"connect",
-						"introspect"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "http://localhost:28436/api/Lambda/UserInfo",
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Authorization",
-						"value": "Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjQzMTEwNTc0ODJhZmMyODgyZDllYzVmNWEzYmIzOGJhIiwidHlwIjoiSldUIn0.eyJuYmYiOjE1Mzg2MzM5OTMsImV4cCI6MTUzODYzNzU5MywiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDoyODQzNiIsImF1ZCI6WyJodHRwOi8vbG9jYWxob3N0OjI4NDM2L3Jlc291cmNlcyIsImFwaTEiXSwiY2xpZW50X2lkIjoicm8uY2xpZW50Iiwic3ViIjoiQk9CIiwiYXV0aF90aW1lIjoxNTM4NjMzOTkzLCJpZHAiOiJsb2NhbCIsInNjb3BlIjpbIm9wZW5pZCJdLCJhbXIiOlsicHdkIl19.QpMReIC5PsreWcuAd_2JLW0qVFDs58_2oIgit3GErUiCXXDv5nrIdiVPdj4H0F_Lux30RMQq9v4QjKcyo4oMl1j8xQHagWk1rDhVlKWhU938L1AoyaFe8kkE74HTZv768hHGgyh3Lg78rSp32fDILq8PU8hXUWxePD87Nsf-A7j6g7GZSM2fjpi3y-3Ojf0CvAoaNJHaqyISNkDRkBdeVTcT1qR3Ve2UaiZSyP6kH8j-lSJxsu7Nu015jBlAmLk13OUBmbAj1jkheZwbDI1XXJxWgN1GiOuR9S1SXqXB31OnM17i24bl7v35CaArXPLscaZct_bi9-ZdOKFwIIJ4SQ"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": ""
-				},
-				"url": {
 					"raw": "http://localhost:28436/api/Lambda/UserInfo",
 					"protocol": "http",
 					"host": [
@@ -346,6 +547,42 @@
 						"api",
 						"Lambda",
 						"UserInfo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GraphQL -Query",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "{{token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\nQuery:\"{items(myField:\\\"\\\") {  _id\r\n  myNumberField\r\n}}\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:28436/api/graphql",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "28436",
+					"path": [
+						"api",
+						"graphql"
 					]
 				}
 			},
