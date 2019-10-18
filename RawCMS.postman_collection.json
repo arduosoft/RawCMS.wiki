@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "bddea064-20f6-5f9b-91e8-5f3ebb2ff3c7",
+		"_postman_id": "b903c8c9-71b4-4fe2-b8c6-1e2aca1fa420",
 		"name": "RawCMS",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -120,10 +120,6 @@
 						"type": "text"
 					}
 				],
-				"body": {
-					"mode": "raw",
-					"raw": ""
-				},
 				"url": {
 					"raw": "http://localhost:28436/system/Admin/_users",
 					"protocol": "http",
@@ -170,10 +166,6 @@
 			"request": {
 				"method": "GET",
 				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": ""
-				},
 				"url": {
 					"raw": "http://localhost:28436/.well-known/openid-configuration",
 					"protocol": "http",
@@ -190,6 +182,42 @@
 			"response": []
 		},
 		{
+			"name": "Auth - Get Token proxied",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"username\": \"leo\",\n\t\"password\": \"leo\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:28436/api/web-app-login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "28436",
+					"path": [
+						"api",
+						"web-app-login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Schema  - list",
 			"request": {
 				"method": "GET",
@@ -200,10 +228,6 @@
 						"type": "text"
 					}
 				],
-				"body": {
-					"mode": "raw",
-					"raw": ""
-				},
 				"url": {
 					"raw": "http://localhost:28436/system/admin/_schema",
 					"protocol": "http",
@@ -329,6 +353,45 @@
 			"response": []
 		},
 		{
+			"name": "Users - Add new User",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"type": "text",
+						"value": "{{token}}",
+						"disabled": true
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"UserName\": \"leo\",\n\t\"Email\": \"leo@test.it\",\n\t\"NewPassword\": \"leo\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:28436/system/admin/_users/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "28436",
+					"path": [
+						"system",
+						"admin",
+						"_users",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "CRUD - LIST",
 			"request": {
 				"method": "GET",
@@ -343,10 +406,6 @@
 						"type": "text"
 					}
 				],
-				"body": {
-					"mode": "raw",
-					"raw": ""
-				},
 				"url": {
 					"raw": "http://localhost:28436/api/CRUD/Items/",
 					"protocol": "http",
@@ -455,10 +514,6 @@
 						"type": "text"
 					}
 				],
-				"body": {
-					"mode": "raw",
-					"raw": ""
-				},
 				"url": {
 					"raw": "http://localhost:28436/api/CRUD/Items/5c7173ff4090c4599c0205f9/",
 					"protocol": "http",
@@ -488,7 +543,6 @@
 						"type": "text"
 					}
 				],
-				"body": {},
 				"url": {
 					"raw": "http://localhost:28436/api/Lambda/DummyRest/",
 					"protocol": "http",
@@ -588,5 +642,6 @@
 			},
 			"response": []
 		}
-	]
+	],
+	"protocolProfileBehavior": {}
 }
