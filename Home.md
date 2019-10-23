@@ -14,7 +14,12 @@ There isn't any nuget package atm or relases. Just clone code on your local, com
 - [Make Plugin configurable](Configurable-Plugins)
 - [Authentication](Authentication)
 - [Docker](Docker)
+
+
+### Plugins
+
 - [GraphQL](GraphQL)
+- [Full Text](FullText)
 
 ### Frontend User
 
@@ -27,3 +32,4 @@ There isn't any nuget package atm or relases. Just clone code on your local, com
 - [Postman Tests](RawCMS.postman_collection.json)
 - [WebApp developer info](WebApp-Dev-Home)
 - [Api Test](APITest)
+
