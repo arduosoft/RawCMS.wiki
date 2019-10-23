@@ -641,6 +641,252 @@
 				}
 			},
 			"response": []
+		},
+        {
+			"name": "FT - IndexCreate",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "cef21286-0ee4-4971-9de7-9ac19347192b",
+						"exec": [
+							"",
+							"",
+							"pm.test(\"Successful POST request\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([200,201,202]);",
+							"});",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "http://localhost:28436/api/FullText/index/indexname",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "28436",
+					"path": [
+						"api",
+						"FullText",
+						"index",
+						"indexname"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "FT - DOCUMENT ADD",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "cef21286-0ee4-4971-9de7-9ac19347192b",
+						"exec": [
+							"pm.test(\"Successful POST request\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([200,201,202]);",
+							"});",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \n\t\"campo\":\"valore\",\n\t\"id\":\"docid\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:28436/api/FullText/doc/indexname",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "28436",
+					"path": [
+						"api",
+						"FullText",
+						"doc",
+						"indexname"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "FT - DOCUMENT GET",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "cef21286-0ee4-4971-9de7-9ac19347192b",
+						"exec": [
+							"",
+							"",
+							"pm.test(\"Successful POST request\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([200,201,202]);",
+							"});",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "http://localhost:28436/api/FullText/doc/indexname/docid",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "28436",
+					"path": [
+						"api",
+						"FullText",
+						"doc",
+						"indexname",
+						"docid"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "FT - DOCUMENT DELETE",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "cef21286-0ee4-4971-9de7-9ac19347192b",
+						"exec": [
+							"",
+							"pm.test(\"Successful POST request\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([200,201,202]);",
+							"});",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "http://localhost:28436/api/FullText/doc/indexname/docid",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "28436",
+					"path": [
+						"api",
+						"FullText",
+						"doc",
+						"indexname",
+						"docid"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "FT - DOCUMENT Search",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "cef21286-0ee4-4971-9de7-9ac19347192b",
+						"exec": [
+							"",
+							"",
+							"pm.test(\"Successful POST request\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([200,201,202]);",
+							"});",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "http://localhost:28436/api/FullText/doc/search/indexname?searchQuery=*&start=0&size=20",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "28436",
+					"path": [
+						"api",
+						"FullText",
+						"doc",
+						"search",
+						"indexname"
+					],
+					"query": [
+						{
+							"key": "searchQuery",
+							"value": "*"
+						},
+						{
+							"key": "start",
+							"value": "0"
+						},
+						{
+							"key": "size",
+							"value": "20"
+						}
+					]
+				}
+			},
+			"response": []
 		}
 	],
 	"protocolProfileBehavior": {}
